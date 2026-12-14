@@ -1175,44 +1175,86 @@ __('You can find it here.', 'koko-analytics');
 // ../koko-analytics-pro/src/Licensing/AdminController.php#51
 __('Deactivate license', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#55
+// ../koko-analytics-pro/src/Licensing/AdminController.php#57
 __('Authorize this site to access Pro features and receive plugin updates.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#63
+// ../koko-analytics-pro/src/Licensing/AdminController.php#65
 __('The license key received after purchasing Koko Analytics Pro.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#64
+// ../koko-analytics-pro/src/Licensing/AdminController.php#66
 __('You can find it here.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#68
+// ../koko-analytics-pro/src/Licensing/AdminController.php#70
 __('Activate license', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#80
+// ../koko-analytics-pro/src/Licensing/AdminController.php#82
 __('You do not have sufficient permissions to perform this action.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#89
+// ../koko-analytics-pro/src/Licensing/AdminController.php#91
 __('Updated license key.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#104
+// ../koko-analytics-pro/src/Licensing/AdminController.php#106
 __('Error activating license key. Could not perform HTTP request.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#109
+// ../koko-analytics-pro/src/Licensing/AdminController.php#111
 __('Error activating license key. Invalid server response.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#113
+// ../koko-analytics-pro/src/Licensing/AdminController.php#115
 __('Error activating license key.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#124
+// ../koko-analytics-pro/src/Licensing/AdminController.php#126
 __('License activated successfully.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#133
+// ../koko-analytics-pro/src/Licensing/AdminController.php#139
+__('Geolocation', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#140
+__('See which countries your visitors come from.', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#144
+__('Device statistics', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#145
+__('See which browsers, operating systems and device types your visitors use.', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#149
+__('UTM campaign tracking', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#150
+__('See which campaigns your visitors come from, using the utm_source, utm_medium and utm_campaign parameters.', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#165
+__('Pro features', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#171
+__('Which additional statistics should Koko Analytics collect?', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#183
+__('Statistics are collected from the moment a feature is enabled. You can change this later on the Tracking tab.', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#186
+__('Save', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#191
+__('Also available in Koko Analytics Pro:', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#194
+__('Track custom events, like outbound link clicks or form submissions', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#197
+__('Receive periodic email reports or traffic spike notifications', 'koko-analytics');
+
+// ../koko-analytics-pro/src/Licensing/AdminController.php#209
 __('You do not have sufficient permissions to perform this action.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#142
+// ../koko-analytics-pro/src/Licensing/AdminController.php#218
 __('License deactivated successfully.', 'koko-analytics');
 
-// ../koko-analytics-pro/src/Licensing/AdminController.php#166
+// ../koko-analytics-pro/src/Licensing/AdminController.php#242
 __('You need to <a href="%1$s">activate your license for Koko Analytics Pro</a> to use its features or install plugin updates.', 'koko-analytics');
 
 // ../koko-analytics-pro/src/CSV/Button.php#20
 __('Download as CSV', 'koko-analytics');
+
+// ../koko-analytics-pro/src/CSV/Action.php#27
+__('Could not create ZIP file for export.', 'koko-analytics');
