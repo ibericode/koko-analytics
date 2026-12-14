@@ -3,7 +3,7 @@ Contributors: Ibericode, DvanKooten, kokoanalytics
 Tags: analytics, google analytics, privacy, statistics, website statistics
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 2.5.3
+Stable tag: 2.6.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires PHP: 7.4
@@ -125,6 +125,24 @@ If your question is not listed here, read the [Koko Analytics documentation](htt
 
 == Changelog ==
 
+= 2.6.0 =
+
+- security: only show titles and links of posts the viewer is allowed to read, preventing private post titles from leaking through public dashboards.
+- dashboard: add date presets for the last 7 days, last 91 days, and last 12 months.
+- dashboard: exclude future dates from the current week, month, and year presets.
+- dashboard: remove the extra day from the 14-day and 28-day presets.
+- dashboard: fix date navigation and comparisons across months of different lengths and year boundaries.
+- dashboard: restore pagination and date navigation on public dashboards without exposing links to crawlers.
+- dashboard: keep arrow keys from switching date ranges while editing form fields.
+- dashboard: show at least one visitor in the chart for any period with pageviews.
+- tracking: give each site in a WordPress Multisite network its own optimized tracking endpoint.
+- tracking: fix optimized endpoint verification when the site URL matches the bot filter.
+- tracking: fix pageview collection on 32-bit PHP.
+- tracking: ignore Google-Safety requests and update the referrer spam blocklist.
+- data export: discard buffered output to prevent it from corrupting export files.
+- data import: add importer for Fathom Analytics.
+
+
 = 2.5.3 =
 
 - security: enforce the same access checks for public dashboard pages and REST API requests, fixing bypasses of Pro password protection.
@@ -155,14 +173,5 @@ If your question is not listed here, read the [Koko Analytics documentation](htt
 - dashboard: improve the styling of KPI metrics, charts, tables, pagination, and the Pro upsell.
 - dashboard: dim the realtime component when filtering by page.
 - data: run database migrations immediately after resetting tables.
-
-
-= 2.4.1 =
-
-- import: fix Plausible importer compatibility with PHP 7.4.
-- security: harden data import validation and output escaping.
-- dashboard: fix collation mismatch when querying by path containing utf-8 characters.
-- dashboard: return a 403 response and prevent indexing when visited by bots or crawlers.
-- compatibility: raise the minimum supported WordPress version to 6.2.
 
 [View the full changelog on GitHub](https://github.com/ibericode/koko-analytics/blob/main/CHANGELOG.md)
