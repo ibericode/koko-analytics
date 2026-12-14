@@ -85,18 +85,25 @@ $database_stats = \KokoAnalytics\get_database_stats()->get();
         </div>
     </form>
 
-    <h4 class="mt-4"><?php esc_html_e('Import from another plugin', 'koko-analytics'); ?></h4>
-    <p><?php esc_html_e('If you\'re coming from another statistics plugin, you may be able to import your historical data using one of our importers listed below.', 'koko-analytics'); ?></p>
+    <h4 class="mt-4"><?php esc_html_e('Import from another analytics tool', 'koko-analytics'); ?></h4>
+    <p><?php esc_html_e('If you\'re switching from another analytics plugin or service, you can import your historical data from:', 'koko-analytics'); ?></p>
 
+    <?php
+    $importers = [
+        'burst_importer' => 'Burst Statistics',
+        'fathom_importer' => 'Fathom Analytics',
+        'independent_analytics_importer' => 'Independent Analytics',
+        'jetpack_importer' => 'Jetpack Stats',
+        'plausible_importer' => 'Plausible Analytics',
+        'slimstat_importer' => 'SlimStat Analytics',
+        'statify_importer' => 'Statify',
+        'wp_statistics_importer' => 'WP Statistics',
+    ];
+    ?>
     <ul class="ul-square">
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=burst_importer')); ?>"><?php esc_html_e('Import from Burst Statistics', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=fathom_importer')); ?>"><?php esc_html_e('Import from Fathom Analytics', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=independent_analytics_importer')); ?>"><?php esc_html_e('Import from Independent Analytics', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=jetpack_importer')); ?>"><?php esc_html_e('Import from Jetpack Stats', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=plausible_importer')); ?>"><?php esc_html_e('Import from Plausible', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=slimstat_importer')); ?>"><?php esc_html_e('Import from SlimStat Analytics', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=statify_importer')); ?>"><?php esc_html_e('Import from Statify', 'koko-analytics'); ?></a></li>
-        <li><a href="<?= esc_attr(admin_url('options-general.php?page=koko-analytics-settings&tab=wp_statistics_importer')); ?>"><?php esc_html_e('Import from WP Statistics', 'koko-analytics'); ?></a></li>
+        <?php foreach ($importers as $tab => $name) { ?>
+            <li><a href="<?= esc_attr(admin_url("options-general.php?page=koko-analytics-settings&tab={$tab}")); ?>"><?= esc_html($name); ?></a></li>
+        <?php } ?>
     </ul>
 </div>
 
