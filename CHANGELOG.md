@@ -1,5 +1,21 @@
 # Changelog
 
+= 2.6.0 =
+
+- dashboard: add date presets for the last 7 days, last 91 days, and last 12 months.
+- dashboard: exclude future dates from the current week, month, and year presets.
+- dashboard: remove the extra day from the 14-day and 28-day presets.
+- dashboard: fix date navigation and comparisons across months of different lengths and year boundaries.
+- dashboard: restore pagination and date navigation on public dashboards without exposing links to crawlers.
+- dashboard: keep arrow keys from switching date ranges while editing form fields.
+- dashboard: show at least one visitor in the chart for any period with pageviews.
+- tracking: give each site in a WordPress Multisite network its own optimized tracking endpoint.
+- tracking: fix optimized endpoint verification when the site URL matches the bot filter.
+- tracking: fix pageview collection on 32-bit PHP.
+- tracking: ignore Google-Safety requests and update the referrer spam blocklist.
+- data export: discard buffered output to prevent it from corrupting export files.
+
+
 = 2.5.3 =
 
 - security: enforce the same access checks for public dashboard pages and REST API requests, fixing bypasses of Pro password protection.
