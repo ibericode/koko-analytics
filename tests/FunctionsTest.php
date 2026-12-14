@@ -19,6 +19,7 @@ use function KokoAnalytics\determine_uniqueness_cookie;
 use function KokoAnalytics\determine_uniqueness_fingerprint;
 use function KokoAnalytics\collect_in_file;
 use function KokoAnalytics\can_view_dashboard;
+use function KokoAnalytics\get_post_details_for_current_user;
 
 final class FunctionsTest extends TestCase
 {
@@ -468,5 +469,41 @@ final class FunctionsTest extends TestCase
 
         $this->assertFalse(is_automated_request());
         unset($_SERVER['HTTP_USER_AGENT']);
+    }
+
+    public function testGetPostDetailsForCurrentUser(): void
+    {
+        global $posts_by_id, $current_user_can;
+        $post = (object) [
+            'ID' => 42,
+            'post_type' => 'post',
+            'post_status' => 'publish',
+            'post_title' => 'Example post',
+            'post_name' => 'example-post',
+        ];
+        $posts_by_id = [42 => $post];
+
+        try {
+            // published post: visible to anyone
+            $current_user_can = false;
+            self::assertSame(['title' => 'Example post', 'permalink' => 'https://example.com/example-post/'], get_post_details_for_current_user(42));
+
+            // nonexistent post
+            self::assertNull(get_post_details_for_current_user(99));
+            self::assertNull(get_post_details_for_current_user(0));
+
+            // private post: hidden from guests, even with access to the dashboard
+            $post->post_status = 'private';
+            self::assertNull(get_post_details_for_current_user(42));
+            $current_user_can = static fn ($capability) => $capability === 'view_koko_analytics';
+            self::assertNull(get_post_details_for_current_user(42));
+
+            // private post: visible to users who can read it
+            $current_user_can = static fn ($capability, $id = null) => $capability === 'read_post' && $id === 42;
+            self::assertSame('Example post', get_post_details_for_current_user(42)['title']);
+        } finally {
+            $posts_by_id = [];
+            $current_user_can = false;
+        }
     }
 }

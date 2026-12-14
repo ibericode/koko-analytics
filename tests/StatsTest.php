@@ -105,4 +105,56 @@ final class StatsTest extends TestCase
         self::assertSame(0, $result[2]->visitors);
         self::assertSame(0, $result[3]->visitors);
     }
+
+    public function testGetPostsHidesPostsTheCurrentUserCanNotRead(): void
+    {
+        global $posts_by_id, $current_user_can;
+        $db = new class extends \wpdb {
+            public function __construct()
+            {
+            }
+
+            public function get_results($query = null, $output = null): array
+            {
+                return [
+                    (object) ['post_id' => '42', 'path' => '/private-slug/', 'label' => '/private-slug/', 'visitors' => '1', 'pageviews' => '3'],
+                    (object) ['post_id' => '0', 'path' => '/archive/', 'label' => '/archive/', 'visitors' => '1', 'pageviews' => '1'],
+                ];
+            }
+        };
+        $stats = new Stats($db);
+        $posts_by_id = [
+            42 => (object) [
+                'ID' => 42,
+                'post_type' => 'post',
+                'post_status' => 'private',
+                'post_title' => 'Private: Secret title',
+                'post_name' => 'private-slug',
+            ],
+        ];
+
+        try {
+            // guest
+            $current_user_can = false;
+            [$hidden, $archive] = $stats->get_posts('2026-01-01', '2026-01-01');
+            self::assertSame(42, $hidden->post_id);
+            self::assertSame('#42', $hidden->label);
+            self::assertSame('#42', $hidden->post_title);
+            self::assertSame('/?p=42', $hidden->path);
+            self::assertSame('/?p=42', $hidden->post_permalink);
+            self::assertSame(3, $hidden->pageviews);
+            self::assertSame('/archive/', $archive->label);
+            self::assertSame('/archive/', $archive->path);
+
+            // user that can read the private post
+            $current_user_can = static fn ($capability, $id = null) => $capability === 'read_post' && $id === 42;
+            $visible = $stats->get_posts('2026-01-01', '2026-01-01')[0];
+            self::assertSame('Private: Secret title', $visible->label);
+            self::assertSame('Private: Secret title', $visible->post_title);
+            self::assertSame('/private-slug/', $visible->path);
+        } finally {
+            $posts_by_id = [];
+            $current_user_can = false;
+        }
+    }
 }

@@ -274,10 +274,15 @@ class Stats
             $row->visitors  = max(1, (int) $row->visitors);
 
             if ($row->post_id > 0) {
-                $permalink = get_permalink($row->post_id);
-                if ($permalink) {
-                    $row->path  = parse_url($permalink, PHP_URL_PATH) ?: $row->path;
-                    $row->label = get_the_title($row->post_id) ?: $row->label;
+                $details = get_post_details_for_current_user($row->post_id);
+                if ($details) {
+                    $row->path  = parse_url($details['permalink'], PHP_URL_PATH) ?: $row->path;
+                    $row->label = $details['title'] ?: $row->label;
+                } else {
+                    // post is not viewable by the current user (or no longer exists)
+                    // don't fall back to the recorded path, as that may contain the slug of a private post
+                    $row->path  = '/?p=' . $row->post_id;
+                    $row->label = '#' . $row->post_id;
                 }
             }
 

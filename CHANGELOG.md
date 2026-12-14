@@ -2,6 +2,7 @@
 
 = 2.6.0 =
 
+- security: only show titles and links of posts the viewer is allowed to read, preventing private post titles from leaking through public dashboards.
 - dashboard: add date presets for the last 7 days, last 91 days, and last 12 months.
 - dashboard: exclude future dates from the current week, month, and year presets.
 - dashboard: remove the extra day from the 14-day and 28-day presets.

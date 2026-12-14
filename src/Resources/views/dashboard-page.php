@@ -4,6 +4,7 @@ use KokoAnalytics\Chart_View;
 use KokoAnalytics\Fmt;
 
 use function KokoAnalytics\dashboard_url;
+use function KokoAnalytics\get_post_details_for_current_user;
 
 defined('ABSPATH') || exit;
 
@@ -98,9 +99,12 @@ $tab = 'dashboard';
             <div class="ka-filter" <?= $page === 0 ? 'style="display: none;"' : ''; ?>>
                 <?php esc_html_e('Page', 'koko-analytics'); ?> =
                 <?php $filtered_post_id = is_string($page) && ctype_digit($page) ? (int) $page : 0; ?>
-                <?php $filtered_permalink = $filtered_post_id > 0 ? get_permalink($filtered_post_id) : home_url($page); ?>
-                <?php $filtered_label = $filtered_post_id > 0 ? get_the_title($filtered_post_id) : $page; ?>
-                <a class="" href="<?= esc_url($filtered_permalink); ?>"><?= esc_html($filtered_label); ?></a>
+                <?php $filtered_post = $filtered_post_id > 0 ? get_post_details_for_current_user($filtered_post_id) : null; ?>
+                <?php if ($filtered_post_id > 0 && !$filtered_post) { ?>
+                    #<?= esc_html((string) $filtered_post_id); ?>
+                <?php } else { ?>
+                    <a href="<?= esc_url($filtered_post['permalink'] ?? home_url($page)); ?>"><?= esc_html($filtered_post['title'] ?? $page); ?></a>
+                <?php } ?>
                 <a class="text-decoration-none text-reset ms-2" aria-label="<?php esc_attr_e('Clear page filter', 'koko-analytics'); ?>" title="<?php esc_attr_e('Clear page filter', 'koko-analytics'); ?>" href="<?= esc_attr(dashboard_url(['p' => null])); ?>">✕</a>
             </div>
 

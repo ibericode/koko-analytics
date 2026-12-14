@@ -9,6 +9,7 @@ $options = [];
 $hooks = [];
 $option_updates = [];
 $current_user_can = false;
+$posts_by_id = [];
 $is_multisite = false;
 $current_blog_id = 1;
 
@@ -17,10 +18,41 @@ function is_admin()
     return false;
 }
 
-function current_user_can($capability)
+function current_user_can($capability, ...$args)
 {
     global $current_user_can;
+    if (is_callable($current_user_can)) {
+        return $current_user_can($capability, ...$args);
+    }
     return $current_user_can;
+}
+
+function get_posts($args = [])
+{
+    return [];
+}
+
+function get_post($post_id)
+{
+    global $posts_by_id;
+    return $posts_by_id[$post_id] ?? null;
+}
+
+function is_post_publicly_viewable($post)
+{
+    return $post->post_type === 'post' && $post->post_status === 'publish';
+}
+
+function get_permalink($post)
+{
+    $post = is_object($post) ? $post : get_post($post);
+    return $post ? 'https://example.com/' . $post->post_name . '/' : false;
+}
+
+function get_the_title($post)
+{
+    $post = is_object($post) ? $post : get_post($post);
+    return $post->post_title ?? '';
 }
 
 function add_action($hook, $callback, $c = 10, $d = 1)

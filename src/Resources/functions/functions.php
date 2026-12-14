@@ -72,6 +72,36 @@ function can_view_dashboard(?array $settings = null): bool
 }
 
 /**
+ * Returns the title and permalink of the given post, but only if the current user is allowed to see it.
+ *
+ * Post ID's in the stats come from (unauthenticated) visitors and the dashboard may be public,
+ * so we can not assume that every post ID in the stats refers to a post the viewer may see.
+ *
+ * @return array{title: string, permalink: string}|null
+ */
+function get_post_details_for_current_user(int $post_id): ?array
+{
+    $post = $post_id > 0 ? get_post($post_id) : null;
+    if (!$post) {
+        return null;
+    }
+
+    if (!is_post_publicly_viewable($post) && !current_user_can('read_post', $post->ID)) {
+        return null;
+    }
+
+    $permalink = get_permalink($post);
+    if (!$permalink) {
+        return null;
+    }
+
+    return [
+        'title' => get_the_title($post),
+        'permalink' => $permalink,
+    ];
+}
+
+/**
  * Wrapper around add_query_arg() that returns the URL with its query string in a canonical order.
  *
  * All dashboard links should be created through this function. Since add_query_arg() keeps the query
