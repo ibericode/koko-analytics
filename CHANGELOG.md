@@ -15,6 +15,7 @@
 - tracking: fix pageview collection on 32-bit PHP.
 - tracking: ignore Google-Safety requests and update the referrer spam blocklist.
 - data export: discard buffered output to prevent it from corrupting export files.
+- data import: add importer for Fathom Analytics.
 
 
 = 2.5.3 =
