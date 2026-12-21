@@ -39,6 +39,27 @@ class Fingerprinter
         file_put_contents("$sessions_dir/.htaccess", join(PHP_EOL, $lines));
     }
 
+    /**
+     * The storage directory is normally created when saving the settings page.
+     * ensure creation of storage dir when tracking method is set outside of settings page e.g. through usage of koko_analytics_settings filter.
+     */
+    public function ensure_storage_dir(): void
+    {
+        $settings = get_settings();
+        if ($settings['tracking_method'] !== 'fingerprint') {
+            return;
+        }
+
+        if (is_file(get_upload_dir() . '/sessions/.daily_seed')) {
+            return;
+        }
+
+        $this->create_storage_dir();
+
+        // the event that rotates the seed is only scheduled on plugin activation or when saving settings
+        (new Cron())->setup();
+    }
+
     public function run_daily_maintenance(): void
     {
         $settings = get_settings();
