@@ -67,6 +67,36 @@ final class FingerprinterTest extends TestCase
         self::assertSame([false, true], determine_uniqueness_fingerprint('pageview', 'def'));
     }
 
+    public function testStorageIsNotCreatedWhenUploadDirIsNotWritable(): void
+    {
+        add_filter('koko_analytics_settings', static function (array $settings): array {
+            $settings['tracking_method'] = 'fingerprint';
+            return $settings;
+        });
+
+        $upload_dir = dirname(self::SESSIONS_DIR);
+        if (! is_dir($upload_dir)) {
+            mkdir($upload_dir, 0775, true);
+        }
+
+        $warnings = [];
+        set_error_handler(static function (int $errno, string $errstr) use (&$warnings): bool {
+            $warnings[] = $errstr;
+            return true;
+        });
+        chmod($upload_dir, 0555);
+
+        try {
+            do_action('wp');
+        } finally {
+            chmod($upload_dir, 0775);
+            restore_error_handler();
+        }
+
+        self::assertSame([], $warnings);
+        self::assertDirectoryDoesNotExist(self::SESSIONS_DIR);
+    }
+
     public function testStorageIsNotCreatedForOtherTrackingMethods(): void
     {
         do_action('wp');

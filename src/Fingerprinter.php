@@ -50,13 +50,24 @@ class Fingerprinter
             return;
         }
 
-        if (is_file(get_upload_dir() . '/sessions/.daily_seed')) {
+        $sessions_dir = get_upload_dir() . '/sessions';
+        if (is_file("{$sessions_dir}/.daily_seed")) {
+            return;
+        }
+
+        // This runs on every front-end request until the seed file exists.
+        // Bail silently if we can not write to the closest existing directory, to prevent emitting warnings on every request.
+        $dir = $sessions_dir;
+        while (! is_dir($dir) && $dir !== dirname($dir)) {
+            $dir = dirname($dir);
+        }
+        if (! is_writable($dir)) {
             return;
         }
 
         $this->create_storage_dir();
 
-        // the event that rotates the seed is only scheduled on plugin activation or when saving settings
+        // Plugin activation schedules the seed rotation event, but activation hooks do not run for every install method (e.g. as must-use plugin).
         (new Cron())->setup();
     }
 
