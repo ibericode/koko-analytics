@@ -7,7 +7,10 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"esbuild": "0.28.1",
-		"eslint": "^10.1.0",
+		"eslint": "^10.17.0",
 		"globals": "^17.4.0"
+	},
+	"allowScripts": {
+		"esbuild@0.28.1": true
 	}
 }
