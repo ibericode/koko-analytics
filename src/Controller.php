@@ -18,6 +18,7 @@ class Controller
         add_action('init', [$this, 'maybe_collect_request'], PHP_INT_MIN, 0);
         add_action('init', [$this, 'action_init'], 10, 0);
         add_action('wp', [$this, 'action_wp'], 10, 0);
+        add_action('wp', lazy(Fingerprinter::class, 'ensure_storage_dir'), 10, 0);
         add_action('widgets_init', [$this, 'action_widgets_init'], 10, 0);
 
         add_filter('cron_schedules', [$this, 'filter_cron_schedules'], 10, 1);

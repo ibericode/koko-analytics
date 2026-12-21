@@ -349,7 +349,7 @@ function determine_uniqueness_cookie(string $type, $thing): array
 
 function determine_uniqueness_fingerprint(string $type, $thing): array
 {
-    // Fingerprint storage is provisioned on plugin activation and when settings change.
+    // Fingerprint storage is provisioned from within WordPress, see Fingerprinter::ensure_storage_dir().
     // Do not create it from the public endpoint, because that would skip directory protection.
     $sessions_dir = get_upload_dir() . '/sessions';
     if (! \is_dir($sessions_dir)) {
