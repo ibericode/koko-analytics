@@ -10,6 +10,8 @@ namespace KokoAnalytics\Import;
 
 use DateTimeImmutable;
 use Exception;
+use KokoAnalytics\Normalizers\Path;
+use KokoAnalytics\Normalizers\Referrer;
 
 class Plausible_Importer extends Importer
 {
@@ -83,7 +85,8 @@ class Plausible_Importer extends Importer
     {
         // "date","hostname","page","visits","visitors","pageviews","total_scroll_depth","total_scroll_depth_visits","total_time_on_page","total_time_on_page_visits"
 
-        $rows = [];
+        $rows     = [];
+        $post_ids = [];
         while ($row = fgetcsv($fh, 1024, ',', '"', '')) {
             $row = array_combine($headers, $row);
 
@@ -92,8 +95,12 @@ class Plausible_Importer extends Importer
                 continue;
             }
 
+            // resolve post ID, so that imported stats are grouped with stats recorded by Koko Analytics
+            $path              = Path::normalize($row['page']);
+            $post_ids[$path] ??= url_to_postid(home_url($path));
+
             // add to rows
-            $rows[] = [$row['date'], $row['page'], 0, $row['visitors'], $row['pageviews']];
+            $rows[] = [$row['date'], $path, $post_ids[$path], $row['visitors'], $row['pageviews']];
 
             if (count($rows) >= 100) {
                 $this->bulk_insert_page_stats($rows);
@@ -117,8 +124,15 @@ class Plausible_Importer extends Importer
                 continue;
             }
 
+            // Plausible strips the scheme from http(s) referrers, but keeps others (eg. android-app://)
+            $referrer = str_contains($row['referrer'], '://') ? $row['referrer'] : 'https://' . $row['referrer'];
+            $referrer = Referrer::normalize($referrer);
+            if ($referrer === '') {
+                continue;
+            }
+
             // add to rows
-            $rows[] = [$row['date'], $row['referrer'], $row['visitors'], $row['pageviews']];
+            $rows[] = [$row['date'], $referrer, $row['visitors'], $row['pageviews']];
 
             if (count($rows) >= 100) {
                 $this->bulk_insert_referrer_stats($rows);
